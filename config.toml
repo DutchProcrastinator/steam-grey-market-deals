@@ -1,0 +1,10 @@
+max_price_eur = 10.00     # max keyshop price
+min_reviews = 1000        # min Steam reviews (positive + negative)
+min_rating_pct = 80       # min % positive
+region = "nl"             # GG.deals region (eu, nl, ...)
+cooldown_days = 30        # don't re-report a game within this many days...
+                          # ...unless its keyshop price dropped further
+only_near_low = false     # only report deals close to their historical keyshop low
+near_low_pct = 10         # "near" = within this % above the historical low
+discovery_extra_pages = 0 # extra SteamSpy "all" pages (1000 games each, 1 req/min)
+db_path = "deals.db"

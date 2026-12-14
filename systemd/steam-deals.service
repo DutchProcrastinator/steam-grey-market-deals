@@ -1,0 +1,7 @@
+[Unit]
+Description=Steam grey-market deal finder
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Documents/Projects/steam-grey-market-deals
+ExecStart=%h/Documents/Projects/steam-grey-market-deals/.venv/bin/steam-deals
