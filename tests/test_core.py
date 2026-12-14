@@ -42,3 +42,9 @@ def test_dedup(tmp_path):
 def test_markdown():
     out = render_markdown([Deal(1, "A|B", 90, 1234, 4.5, None, "http://x")])
     assert "A/B" in out and "90% (1,234)" in out and "n/a" in out
+
+
+def test_sync_owned(tmp_path):
+    s = Storage(str(tmp_path / "t.db"))
+    assert s.sync_owned({1, 2}) == ({1, 2}, 2)
+    assert s.sync_owned({2, 3}) == ({1, 2, 3}, 1)  # cache keeps earlier games

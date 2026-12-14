@@ -10,6 +10,15 @@ class Storage:
             "CREATE TABLE IF NOT EXISTS reported ("
             "appid INTEGER PRIMARY KEY, title TEXT, price REAL, reported_at REAL)"
         )
+        self.db.execute("CREATE TABLE IF NOT EXISTS owned (appid INTEGER PRIMARY KEY)")
+
+    def sync_owned(self, fetched: set[int]) -> tuple[set[int], int]:
+        """Add newly fetched owned appids to the cache. Returns (all cached, number added)."""
+        cached = {r[0] for r in self.db.execute("SELECT appid FROM owned")}
+        missing = fetched - cached
+        self.db.executemany("INSERT INTO owned VALUES (?)", [(a,) for a in missing])
+        self.db.commit()
+        return cached | missing, len(missing)
 
     def should_report(self, appid: int, price: float, cooldown_days: int, now: float | None = None) -> bool:
         row = self.db.execute("SELECT price, reported_at FROM reported WHERE appid=?", (appid,)).fetchone()

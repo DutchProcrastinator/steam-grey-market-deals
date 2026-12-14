@@ -3,7 +3,7 @@
 Daily finder for cheap, well-reviewed Steam games on **grey-market keyshops** (G2A, Kinguin, Eneba, Instant Gaming, … via [GG.deals](https://gg.deals/api/)) that you don't own yet. Official retail prices are ignored.
 
 ## How it works
-1. Resolves your Steam vanity URL and fetches owned games (Steam Web API).
+1. Every run first fetches your owned games (Steam Web API) and adds any missing ones to the local SQLite cache.
 2. Builds a candidate pool from SteamSpy (top 100 recent/all-time, optionally more pages) filtered by review count and % positive.
 3. Looks up `currentKeyshops` / `historicalKeyshops` on GG.deals in batches of 100.
 4. Filters by max price (and optionally "near historical low"), checks the app is a full game (not DLC/software), skips anything reported within the cooldown unless the price dropped, and prints a Markdown table.

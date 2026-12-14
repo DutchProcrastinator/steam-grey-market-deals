@@ -1,5 +1,6 @@
 """CLI entrypoint: find cheap, popular, unowned Steam games on grey-market keyshops."""
 import argparse
+import sys
 from pathlib import Path
 
 import httpx
@@ -16,7 +17,9 @@ def near_low(price: float, low: float | None, pct: float) -> bool:
 
 def find_deals(client: httpx.Client, cfg: Config, secrets: Secrets, storage: Storage) -> list[Deal]:
     steamid = secrets.steam_id or steam_client.resolve_vanity(client, secrets.steam_api_key, secrets.steam_vanity_url)
-    owned = steam_client.get_owned_appids(client, secrets.steam_api_key, steamid)
+    fetched = steam_client.get_owned_appids(client, secrets.steam_api_key, steamid)
+    owned, added = storage.sync_owned(fetched)
+    print(f"Owned games: {len(fetched)} on Steam, {added} new added to cache ({len(owned)} cached).", file=sys.stderr)
     pool = discovery.fetch_pool(client, cfg.discovery_extra_pages)
     cands = {c.appid: c for c in discovery.filter_candidates(pool, owned, cfg.min_reviews, cfg.min_rating_pct)}
     prices = ggdeals_client.fetch_keyshop_prices(client, secrets.ggdeals_api_key, cfg.region, list(cands))
